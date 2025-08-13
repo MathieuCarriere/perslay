@@ -158,7 +158,7 @@ class PerslayModel(tf.keras.Model):
             elif layer == "RationalHat":
                 LMinit, LRinit = plp["lmean_init"], plp["lr_init"]
                 LMiv = LMinit if not callable(LMinit) else LMinit([self.diagdim, plp["lnum"]])
-                LRiv = LRinit if not callable(LRinit) else LVinit([1])
+                LRiv = LRinit if not callable(LRinit) else LRinit([1])  # Fixed: was LVinit([1]) causing UnboundLocalError
                 LM = tf.Variable(name=Lname+"-M", initial_value=LMiv, trainable=Ltrain)
                 LR = tf.Variable(name=Lname+"-R", initial_value=LRiv, trainable=Ltrain)
                 self.vars[nf].append([LM, LR])
